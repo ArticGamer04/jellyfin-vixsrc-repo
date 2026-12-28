@@ -1,0 +1,20 @@
+[
+  {
+    "guid": "b4e7d2a1-9c63-4f8b-a5d0-2e91c7f3b684",
+    "name": "VixSrc Stream",
+    "description": "Cerca film e serie su TMDB e li riproduce da VixSrc, con proxy HLS integrato.",
+    "overview": "Plugin minimale VixSrc per Jellyfin 12.",
+    "owner": "lucas",
+    "category": "External",
+    "versions": [
+      {
+        "version": "0.3.0.0",
+        "changelog": "Fix 0.3.0: la ricerca nativa e i suggerimenti della barra uniscono i risultati VixSrc (solo film, escluso ciò che è già in libreria) con paginazione corretta; URL HLS relativi risolti sull'host della playlist; ticket di riproduzione limitato alla scadenza del token VixSrc con ri-risoluzione automatica su 401/403; proxy immagini limitato alle sole azioni di lettura; chiave TMDB non più inclusa nei sorgenti.",
+        "targetAbi": "12.0.0.0",
+        "sourceUrl": "https://articgamer04.github.io/jellyfin-vixsrc-repo/zips/JellyVixStream_0.3.0.0.zip",
+        "checksum": "6f2be21be6694a5e8b0fe5180047aed7",
+        "timestamp": "2026-12-28T18:10:00Z"
+      }
+    ]
+  }
+]
