@@ -8,6 +8,14 @@
     "category": "External",
     "versions": [
       {
+        "version": "0.4.0.0",
+        "changelog": "Novità 0.4.0: sezione \"Non si trova dentro jellyfin?\" nella ricerca nativa — sotto i risultati di Jellyfin compare una sezione separata con i film VixSrc non in libreria (dedup per id TMDB e per titolo normalizzato + anno); il click apre la scheda nativa e da lì si riproduce nel player di Jellyfin. Nuovo toggle nelle impostazioni per attivare/disattivare la sezione (default attivo); con sezione attiva il merge server-side nella ricerca è disattivato per evitare duplicati. Scheda dettaglio e riproduzione nel player nativo già dalla 0.3.0.",
+        "targetAbi": "12.0.0.0",
+        "sourceUrl": "https://articgamer04.github.io/jellyfin-vixsrc-repo/zips/JellyVixStream_0.4.0.0.zip",
+        "checksum": "42e301c55e06f6c46316b309309da421",
+        "timestamp": "2026-12-28T23:45:05Z"
+      },
+      {
         "version": "0.3.0.0",
         "changelog": "Fix 0.3.0: la ricerca nativa e i suggerimenti della barra uniscono i risultati VixSrc (solo film, escluso ciò che è già in libreria) con paginazione corretta; URL HLS relativi risolti sull'host della playlist; ticket di riproduzione limitato alla scadenza del token VixSrc con ri-risoluzione automatica su 401/403; proxy immagini limitato alle sole azioni di lettura; chiave TMDB non più inclusa nei sorgenti.",
         "targetAbi": "12.0.0.0",
