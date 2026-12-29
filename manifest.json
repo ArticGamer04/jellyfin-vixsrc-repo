@@ -8,6 +8,14 @@
     "category": "External",
     "versions": [
       {
+        "version": "0.6.3.0",
+        "changelog": "Novita 0.6.3: due fix dalla scheda dettaglio dei film VixSrc. (1) Film che non partiva: dietro un reverse proxy HTTPS la media source veniva costruita in http:// e il browser la bloccava come 'contenuto misto' (mixed content) — ora l'URL pubblico onora X-Forwarded-Proto/X-Forwarded-Host, così il player nativo riceve https:// e hls.js carica la playlist. (2) Foto del cast mancanti: le persone virtuali non avevano un GUID valido, quindi la richiesta foto andava a 404 ('Image corrupt or truncated') — ora ogni persona ha un GUID deterministico e il proxy immagini del plugin serve il profilo TMDB. Test: 133 check offline, 0 FAIL.",
+        "targetAbi": "12.0.0.0",
+        "sourceUrl": "https://articgamer04.github.io/jellyfin-vixsrc-repo/zips/JellyVixStream_0.6.3.0.zip",
+        "checksum": "949e187a5502d2977c704265f67f180c",
+        "timestamp": "2026-12-29T19:36:09Z"
+      },
+      {
         "version": "0.6.2.0",
         "changelog": "Novita 0.6.2: fix definitivo della scheda dettaglio dei film VixSrc — lo spinner restava appeso e il film non partiva. Due cause: (1) il DTO della scheda dichiarava MediaSources vuota ma 'presente', e jellyfin-web andava in TypeError su MediaSources[0].Id prima di nascondere lo spinner: ora MediaSources resta null e il selettore versione/tracce si nasconde pulito; (2) la pagina dettaglio chiama anche ThemeMedia e Ancestors, che per un item virtuale rispondessero 404: il plugin ora risponde con risultati vuoti validi (tema audio/video e padri). Test: 124 check offline, 0 FAIL.",
         "targetAbi": "12.0.0.0",
