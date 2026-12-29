@@ -8,6 +8,14 @@
     "category": "External",
     "versions": [
       {
+        "version": "0.6.1.0",
+        "changelog": "Novita 0.6.1: icona del plugin visibile in Jellyfin — l'immagine (arte originale: pellicola e lente, palette Jellyfin) viaggia dentro il DLL come risorsa embedded, quindi la dashboard mostra la copertina del plugin invece di un segnaposto e nessuna scrittura su disco e' richiesta nella cartella del plugin. Il catalogo distribuisce ora anche il campo imageUrl.",
+        "targetAbi": "12.0.0.0",
+        "sourceUrl": "https://articgamer04.github.io/jellyfin-vixsrc-repo/zips/JellyVixStream_0.6.1.0.zip",
+        "checksum": "d5a99e4298ae98e7bae9d3585aa2e901",
+        "timestamp": "2026-12-29T17:24:54Z"
+      },
+      {
         "version": "0.6.0.0",
         "changelog": "Novita 0.6.0: robustezza del proxy HLS (il token VixSrc viene rinnovato anche a meta' film, anche per segmenti e rendition; playlist fMP4 con EXT-X-MAP e EXT-X-I-FRAME-STREAM-INF proxyate), sottotitoli nel player nativo, schede che degradano alla versione leggera se TMDB non risponde, redirect dello stream che verifica il ticket, parsing tollerante della pagina embed VixSrc, cache delle immagini proxy, una sola risoluzione per film anche con Riproduci in parallelo, asset iniettati versionati (?v=), log puliti (niente errori per richieste annullate).",
         "targetAbi": "12.0.0.0",
@@ -39,6 +47,7 @@
         "checksum": "6f2be21be6694a5e8b0fe5180047aed7",
         "timestamp": "2026-12-28T18:10:00Z"
       }
-    ]
+    ],
+    "imageUrl": "https://articgamer04.github.io/jellyfin-vixsrc-repo/images/plugin-icon.png"
   }
 ]
