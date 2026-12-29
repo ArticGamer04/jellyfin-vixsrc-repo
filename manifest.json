@@ -8,6 +8,14 @@
     "category": "External",
     "versions": [
       {
+        "version": "0.6.0.0",
+        "changelog": "Novita 0.6.0: robustezza del proxy HLS (il token VixSrc viene rinnovato anche a meta' film, anche per segmenti e rendition; playlist fMP4 con EXT-X-MAP e EXT-X-I-FRAME-STREAM-INF proxyate), sottotitoli nel player nativo, schede che degradano alla versione leggera se TMDB non risponde, redirect dello stream che verifica il ticket, parsing tollerante della pagina embed VixSrc, cache delle immagini proxy, una sola risoluzione per film anche con Riproduci in parallelo, asset iniettati versionati (?v=), log puliti (niente errori per richieste annullate).",
+        "targetAbi": "12.0.0.0",
+        "sourceUrl": "https://articgamer04.github.io/jellyfin-vixsrc-repo/zips/JellyVixStream_0.6.0.0.zip",
+        "checksum": "c58313285ca2dc20874c537679489f1b",
+        "timestamp": "2026-12-29T17:17:50Z"
+      },
+      {
         "version": "0.5.0.0",
         "changelog": "Novità 0.5.0: fix scheda e riproduzione dei film aperti dalla sezione \"Non si trova dentro jellyfin?\" — la scheda ora mostra i dettagli completi (cast, generi, durata, tagline, backdrop) invece di fermarsi a copertina/titolo/trama; quando VixSrc non risponde il player non resta più a caricare all'infinito: la risoluzione fallisce in ~20 secondi con errore visibile nel player. Miglioramenti: timeout espliciti su tutte le chiamate HTTP esterne (TMDB, VixSrc, immagini), rate limiting delle ricerche (30/min per IP) per proteggere la quota TMDB, regression guard sui test per le superfici Jellyfin usate dai filtri. Rimosso il file nul residuo.",
         "targetAbi": "12.0.0.0",
