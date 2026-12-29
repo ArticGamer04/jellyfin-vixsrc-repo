@@ -8,6 +8,14 @@
     "category": "External",
     "versions": [
       {
+        "version": "0.6.2.0",
+        "changelog": "Novita 0.6.2: fix definitivo della scheda dettaglio dei film VixSrc — lo spinner restava appeso e il film non partiva. Due cause: (1) il DTO della scheda dichiarava MediaSources vuota ma 'presente', e jellyfin-web andava in TypeError su MediaSources[0].Id prima di nascondere lo spinner: ora MediaSources resta null e il selettore versione/tracce si nasconde pulito; (2) la pagina dettaglio chiama anche ThemeMedia e Ancestors, che per un item virtuale rispondessero 404: il plugin ora risponde con risultati vuoti validi (tema audio/video e padri). Test: 124 check offline, 0 FAIL.",
+        "targetAbi": "12.0.0.0",
+        "sourceUrl": "https://articgamer04.github.io/jellyfin-vixsrc-repo/zips/JellyVixStream_0.6.2.0.zip",
+        "checksum": "9bbffec8dc32fc15a431f84dfc5974e5",
+        "timestamp": "2026-12-29T19:16:15Z"
+      },
+      {
         "version": "0.6.1.0",
         "changelog": "Novita 0.6.1: fix della pagina dettaglio dei film VixSrc (lo spinner restava appeso e il film non partiva) — il plugin ora risponde alle chiamate di supporto che Jellyfin fa su un item virtuale (simili, collezioni, intros, special features, info immagini) con risultati vuoti invece di 404; nuova diagnostica nel log (VixSrc-trace) per capire ogni richiesta sul GUID di un film VixSrc. Icona del plugin nella dashboard (arte originale, embedded nel DLL).",
         "targetAbi": "12.0.0.0",
