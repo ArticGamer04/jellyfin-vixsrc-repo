@@ -8,6 +8,14 @@
     "category": "External",
     "versions": [
       {
+        "version": "0.7.1.0",
+        "changelog": "Novita 0.7.1: tre fix dai feedback dell'utente. (1) Switch tracce audio: rimosso audioPreference da hls.js, che riapplica la lingua preferita a ogni variazione di traccia e annullava il cambio manuale (l'utente switchava in inglese e tornava in italiano); la traccia italiana resta DEFAULT=YES nella master playlist e la scelta manuale dell'utente ora prevale. (2) Riprendi a guardare: nuovo filtro MVC su POST /Sessions/{deviceId}/Playing che salva la posizione degli item virtuali PRIMA che Jellyfin li scarti (Jellyfin non risolve gli item virtuali nel database e scarta il report di posizione in silenzio); la posizione viene riinyettata nel DTO della scheda e il player riparte da lì. (3) Pulsante 'Richiedi in alta qualità' spostato fuori dal player (che è nascosto finché non si avvia la riproduzione): ora compare subito dopo aver scelto un titolo. Test: 258 check offline, 0 FAIL.",
+        "targetAbi": "12.0.0.0",
+        "sourceUrl": "https://articgamer04.github.io/jellyfin-vixsrc-repo/zips/JellyVixStream_0.7.1.0.zip",
+        "checksum": "3c66bbcfe1787ed241580eee065dbadf",
+        "timestamp": "2026-12-29T21:35:37Z"
+      },
+      {
         "version": "0.7.0.0",
         "changelog": "Novita 0.7.0: cinque modifiche richieste. (1) Traccia audio italiana di default: il plugin promuove la prima traccia audio italiana a DEFAULT=YES nella master playlist e la segnala al player (DefaultAudioStreamIndex), così il film parte già in italiano. (2) Switch tracce audio più affidabile: il selettore si aggiorna anche quando hls.js riorganizza le tracce (AUDIO_TRACKS_UPDATED/SWITCHED), audioPreference forzato su italiano e cambio traccia con guardia sugli indici. (3) Pulsante \"Richiedi in alta qualità\": invia la richiesta a Jellyseerr (POST /api/v1/request) per film e serie, con configurazione di indirizzo + chiave API nelle impostazioni. (4) Anonimato IP: il proxy HLS gira sul server, quindi VixSrc vede l'IP del server e non quello di chi guarda; il client VixSrc non inoltra header dell'IP del client. (5) \"Riprendi a guardare\": la posizione di riproduzione degli item virtuali viene salvata dal plugin (Jellyfin non può salvarla perché l'item non è nel suo database) e ripristinata alla scheda/pagina. Test: 231 check offline, 0 FAIL.",
         "targetAbi": "12.0.0.0",
