@@ -9,11 +9,11 @@
     "versions": [
       {
         "version": "0.6.1.0",
-        "changelog": "Novita 0.6.1: icona del plugin visibile in Jellyfin — l'immagine (arte originale: pellicola e lente, palette Jellyfin) viaggia dentro il DLL come risorsa embedded, quindi la dashboard mostra la copertina del plugin invece di un segnaposto e nessuna scrittura su disco e' richiesta nella cartella del plugin. Il catalogo distribuisce ora anche il campo imageUrl.",
+        "changelog": "Novita 0.6.1: fix della pagina dettaglio dei film VixSrc (lo spinner restava appeso e il film non partiva) — il plugin ora risponde alle chiamate di supporto che Jellyfin fa su un item virtuale (simili, collezioni, intros, special features, info immagini) con risultati vuoti invece di 404; nuova diagnostica nel log (VixSrc-trace) per capire ogni richiesta sul GUID di un film VixSrc. Icona del plugin nella dashboard (arte originale, embedded nel DLL).",
         "targetAbi": "12.0.0.0",
         "sourceUrl": "https://articgamer04.github.io/jellyfin-vixsrc-repo/zips/JellyVixStream_0.6.1.0.zip",
-        "checksum": "d5a99e4298ae98e7bae9d3585aa2e901",
-        "timestamp": "2026-12-29T17:24:54Z"
+        "checksum": "74c234a35abf1b1d1310aa3a40997709",
+        "timestamp": "2026-12-29T18:38:40Z"
       },
       {
         "version": "0.6.0.0",
