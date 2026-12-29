@@ -8,6 +8,14 @@
     "category": "External",
     "versions": [
       {
+        "version": "0.5.0.0",
+        "changelog": "Novità 0.5.0: fix scheda e riproduzione dei film aperti dalla sezione \"Non si trova dentro jellyfin?\" — la scheda ora mostra i dettagli completi (cast, generi, durata, tagline, backdrop) invece di fermarsi a copertina/titolo/trama; quando VixSrc non risponde il player non resta più a caricare all'infinito: la risoluzione fallisce in ~20 secondi con errore visibile nel player. Miglioramenti: timeout espliciti su tutte le chiamate HTTP esterne (TMDB, VixSrc, immagini), rate limiting delle ricerche (30/min per IP) per proteggere la quota TMDB, regression guard sui test per le superfici Jellyfin usate dai filtri. Rimosso il file nul residuo.",
+        "targetAbi": "12.0.0.0",
+        "sourceUrl": "https://articgamer04.github.io/jellyfin-vixsrc-repo/zips/JellyVixStream_0.5.0.0.zip",
+        "checksum": "ad49673ab72126242f1cfa8b78add132",
+        "timestamp": "2026-12-29T17:07:19Z"
+      },
+      {
         "version": "0.4.0.0",
         "changelog": "Novità 0.4.0: sezione \"Non si trova dentro jellyfin?\" nella ricerca nativa — sotto i risultati di Jellyfin compare una sezione separata con i film VixSrc non in libreria (dedup per id TMDB e per titolo normalizzato + anno); il click apre la scheda nativa e da lì si riproduce nel player di Jellyfin. Nuovo toggle nelle impostazioni per attivare/disattivare la sezione (default attivo); con sezione attiva il merge server-side nella ricerca è disattivato per evitare duplicati. Scheda dettaglio e riproduzione nel player nativo già dalla 0.3.0.",
         "targetAbi": "12.0.0.0",
