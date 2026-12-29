@@ -8,6 +8,14 @@
     "category": "External",
     "versions": [
       {
+        "version": "0.7.0.0",
+        "changelog": "Novita 0.7.0: cinque modifiche richieste. (1) Traccia audio italiana di default: il plugin promuove la prima traccia audio italiana a DEFAULT=YES nella master playlist e la segnala al player (DefaultAudioStreamIndex), così il film parte già in italiano. (2) Switch tracce audio più affidabile: il selettore si aggiorna anche quando hls.js riorganizza le tracce (AUDIO_TRACKS_UPDATED/SWITCHED), audioPreference forzato su italiano e cambio traccia con guardia sugli indici. (3) Pulsante \"Richiedi in alta qualità\": invia la richiesta a Jellyseerr (POST /api/v1/request) per film e serie, con configurazione di indirizzo + chiave API nelle impostazioni. (4) Anonimato IP: il proxy HLS gira sul server, quindi VixSrc vede l'IP del server e non quello di chi guarda; il client VixSrc non inoltra header dell'IP del client. (5) \"Riprendi a guardare\": la posizione di riproduzione degli item virtuali viene salvata dal plugin (Jellyfin non può salvarla perché l'item non è nel suo database) e ripristinata alla scheda/pagina. Test: 231 check offline, 0 FAIL.",
+        "targetAbi": "12.0.0.0",
+        "sourceUrl": "https://articgamer04.github.io/jellyfin-vixsrc-repo/zips/JellyVixStream_0.7.0.0.zip",
+        "checksum": "a4dbb6416ed7d1bf9e4a5e0bc91946fd",
+        "timestamp": "2026-12-29T20:53:44Z"
+      },
+      {
         "version": "0.6.3.0",
         "changelog": "Novita 0.6.3: due fix dalla scheda dettaglio dei film VixSrc. (1) Film che non partiva: dietro un reverse proxy HTTPS la media source veniva costruita in http:// e il browser la bloccava come 'contenuto misto' (mixed content) — ora l'URL pubblico onora X-Forwarded-Proto/X-Forwarded-Host, così il player nativo riceve https:// e hls.js carica la playlist. (2) Foto del cast mancanti: le persone virtuali non avevano un GUID valido, quindi la richiesta foto andava a 404 ('Image corrupt or truncated') — ora ogni persona ha un GUID deterministico e il proxy immagini del plugin serve il profilo TMDB. Test: 133 check offline, 0 FAIL.",
         "targetAbi": "12.0.0.0",
