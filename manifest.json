@@ -8,6 +8,14 @@
     "category": "External",
     "versions": [
       {
+        "version": "0.8.2.0",
+        "changelog": "Fix 0.8.2: il film non partiva ancora dopo il fix mixed content della 0.8.1 (hls.js internalException, player fermo). Causa: lo slug delle URL del proxy HLS (fix v0.8.0 token-agnostic) era l hash della URL SENZA query string; le rendition VixSrc (video, audio, sottotitoli) condividono lo stesso path e differiscono solo per la query, quindi collidevano sullo stesso slug e l audio veniva servito con la playlist VIDEO. Ora lo slug tiene conto delle query non di autenticazione (token/expired/asn/h restano esclusi): stessa risorsa con token diversi = stesso slug (fix v0.8.0 intatto), risorse diverse = slug diversi. Test di regressione dedicati in deduptest.",
+        "targetAbi": "12.0.0.0",
+        "sourceUrl": "https://articgamer04.github.io/jellyfin-vixsrc-repo/zips/JellyVixStream_0.8.2.0.zip",
+        "checksum": "1eb8c2d23b4174fe6c6f9ea8a97912c8",
+        "timestamp": "2026-12-30T13:40:57Z"
+      },
+      {
         "version": "0.8.1.0",
         "changelog": "Fix 0.8.1: i film non partivano piu (manifestLoadError / NETWORK_ERROR nel player). Dietro un tunnel/reverse proxy HTTPS che non inoltra X-Forwarded-Host la media source veniva costruita in http e il browser bloccava la playlist HLS come mixed active content. Fallback scheme a cascata: X-Forwarded-Proto/Host validi, poi request.IsHttps, poi upgrade a https se la pagina del player (Referer/Origin) e su https con lo stesso host. Logica unificata condivisa tra media source e redirect 302, con test di regressione dedicati.",
         "targetAbi": "12.0.0.0",
