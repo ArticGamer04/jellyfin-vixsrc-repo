@@ -8,6 +8,14 @@
     "category": "External",
     "versions": [
       {
+        "version": "0.8.3.0",
+        "changelog": "Fix 0.8.3: errore di riproduzione al resume (il film ripreso a meta' non partiva: redirect 302 verso http bloccato come mixed content). Il player, quando riprende, non usa piu' il Path della media source ma richiede /Videos/{id}/stream.hls: il redirect 302 del plugin ricadeva su http perche' il fetch del browser non porta Referer/Origin e il tunnel non inoltra header forwarded. Ora la richiesta viene riconosciuta come client web (header X-Emby-Authorization, che jellyfin-web invia su ogni chiamata API) e lo scheme pubblico viene forzato a https: lo stream e' sempre consumato dal browser dalla stessa origin dell'interfaccia web.",
+        "targetAbi": "12.0.0.0",
+        "sourceUrl": "https://articgamer04.github.io/jellyfin-vixsrc-repo/zips/JellyVixStream_0.8.3.0.zip",
+        "checksum": "77a6f716a4f68e453242e58aa1f4049e",
+        "timestamp": "2026-12-30T13:48:57Z"
+      },
+      {
         "version": "0.8.2.0",
         "changelog": "Fix 0.8.2: il film non partiva ancora dopo il fix mixed content della 0.8.1 (hls.js internalException, player fermo). Causa: lo slug delle URL del proxy HLS (fix v0.8.0 token-agnostic) era l hash della URL SENZA query string; le rendition VixSrc (video, audio, sottotitoli) condividono lo stesso path e differiscono solo per la query, quindi collidevano sullo stesso slug e l audio veniva servito con la playlist VIDEO. Ora lo slug tiene conto delle query non di autenticazione (token/expired/asn/h restano esclusi): stessa risorsa con token diversi = stesso slug (fix v0.8.0 intatto), risorse diverse = slug diversi. Test di regressione dedicati in deduptest.",
         "targetAbi": "12.0.0.0",
