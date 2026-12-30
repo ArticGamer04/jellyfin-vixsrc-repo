@@ -8,6 +8,14 @@
     "category": "External",
     "versions": [
       {
+        "version": "0.8.1.0",
+        "changelog": "Fix 0.8.1: i film non partivano piu (manifestLoadError / NETWORK_ERROR nel player). Dietro un tunnel/reverse proxy HTTPS che non inoltra X-Forwarded-Host la media source veniva costruita in http e il browser bloccava la playlist HLS come mixed active content. Fallback scheme a cascata: X-Forwarded-Proto/Host validi, poi request.IsHttps, poi upgrade a https se la pagina del player (Referer/Origin) e su https con lo stesso host. Logica unificata condivisa tra media source e redirect 302, con test di regressione dedicati.",
+        "targetAbi": "12.0.0.0",
+        "sourceUrl": "https://articgamer04.github.io/jellyfin-vixsrc-repo/zips/JellyVixStream_0.8.1.0.zip",
+        "checksum": "347243f31b0b0cf5e7de2740f6de7482",
+        "timestamp": "2026-12-30T13:30:05Z"
+      },
+      {
         "version": "0.8.0.0",
         "changelog": "Novita 0.8.0: (1) Switch tracce audio sempre affidabile: riconoscimento italiano per token (it-IT, Italiano HD, Audio Italiano; esclude Italy), demarcazione completa DEFAULT/AUTOSELECT, indici MediaStreams allineati all'ordine della playlist, slug dei ticket token-agnostic (switch a meta film senza 502), persistenza della scelta audio per titolo in localStorage. (2) Sezione 'Continua a guardare' nella home: card dei film VixSrc iniziati ma non completati con poster, titolo e avanzamento; chiavi resume unificate fra pagina e player nativo. (3) 'Richiedi su Jellyseerr' dalla scheda dettaglio nativa: il server risolve l'item virtuale dal GUID; mapping opzionale userId=apiKey per identita Jellyseerr diverse. Toggle nelle impostazioni per la sezione home. Test: 430 check offline, 0 FAIL.",
         "targetAbi": "12.0.0.0",
