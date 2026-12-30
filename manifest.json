@@ -8,6 +8,14 @@
     "category": "External",
     "versions": [
       {
+        "version": "0.8.0.0",
+        "changelog": "Novita 0.8.0: (1) Switch tracce audio sempre affidabile: riconoscimento italiano per token (it-IT, Italiano HD, Audio Italiano; esclude Italy), demarcazione completa DEFAULT/AUTOSELECT, indici MediaStreams allineati all'ordine della playlist, slug dei ticket token-agnostic (switch a meta film senza 502), persistenza della scelta audio per titolo in localStorage. (2) Sezione 'Continua a guardare' nella home: card dei film VixSrc iniziati ma non completati con poster, titolo e avanzamento; chiavi resume unificate fra pagina e player nativo. (3) 'Richiedi su Jellyseerr' dalla scheda dettaglio nativa: il server risolve l'item virtuale dal GUID; mapping opzionale userId=apiKey per identita Jellyseerr diverse. Toggle nelle impostazioni per la sezione home. Test: 430 check offline, 0 FAIL.",
+        "targetAbi": "12.0.0.0",
+        "sourceUrl": "https://articgamer04.github.io/jellyfin-vixsrc-repo/zips/JellyVixStream_0.8.0.0.zip",
+        "checksum": "ead192cf9fde7c8544db85948e0ceed1",
+        "timestamp": "2026-12-30T13:18:34Z"
+      },
+      {
         "version": "0.7.2.0",
         "changelog": "Novita 0.7.2: release di hardening (nessuna nuova feature). (1) Thread-safety: cache profili cast e stato dei ticket HLS ora protetti (ConcurrentDictionary + lock), niente piu' corruzione sotto richieste concorrenti. (2) Proxy HLS: la risposta errore non viene piu' riusata dopo il dispose; ri-risoluzione del token single-flight (due 401 paralleli non rifanno la catena VixSrc). (3) 'Riprendi a guardare': una sola fonte di verita' per 'played' (filtro e recorder delegano allo stesso punto; un completato non si annulla piu'), persistenza atomica su disco (tmp + move) e flush immediato allo spegnimento. (4) URL pubblico configurabile nelle impostazioni (PublicBaseUrl): ha priorita' sugli header X-Forwarded-* (che ora vengono validati). (5) Cache-buster per hls.min.js dopo gli aggiornamenti; salvataggio posizione alla chiusura pagina con fetch keepalive; log di debug residue rimossi.",
         "targetAbi": "12.0.0.0",
